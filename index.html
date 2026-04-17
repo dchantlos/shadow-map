@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="initial-scale=1,maximum-scale=1,user-scalable=no" />
+    <title>My Shadow Cast Map</title>
+
+    <!-- This brings in the ArcGIS styles and tools -->
+    <link rel="stylesheet" href="https://js.arcgis.com/4.29/esri/themes/light/main.css" />
+    <script src="https://js.arcgis.com/4.29/"></script>
+
+    <!-- This makes the map fill your whole screen -->
+    <style>
+      html, body, #viewDiv {
+        padding: 0;
+        margin: 0;
+        height: 100%;
+        width: 100%;
+      }
+    </style>
+
+    <!-- This is the brain of the app -->
+    <script>
+      require([
+        "esri/WebScene",
+        "esri/views/SceneView",
+        "esri/widgets/ShadowCast"
+      ], (WebScene, SceneView, ShadowCast) => {
+
+        // 1. This loads YOUR specific map using your ID
+        const scene = new WebScene({
+          portalItem: {
+            id: "4f053fd887b24a01927d47b766455e3c"
+          }
+        });
+
+        // 2. This draws the map on the screen
+        const view = new SceneView({
+          container: "viewDiv",
+          map: scene
+        });
+
+        // 3. Once the map is loaded, add the Shadow Tool to the top right!
+        view.when(() => {
+          const shadowCast = new ShadowCast({
+            view: view
+          });
+          view.ui.add(shadowCast, "top-right");
+        });
+
+      });
+    </script>
+  </head>
+
+  <body>
+    <!-- This is the empty box where the map will show up -->
+    <div id="viewDiv"></div>
+  </body>
+</html>
